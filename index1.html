@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hdiya sghira 🎂</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;background:radial-gradient(circle at 50% 0,#4a1a6b,#1b0b33 55%,#0a0418)}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:520px;margin:auto;padding:32px 18px 60px;text-align:center;perspective:900px}
+h1{font-size:2.1rem;line-height:1.2;background:linear-gradient(90deg,#ffd36e,#ff6fa5,#b58cff,#ffd36e);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300%}}
+.scene{height:200px;display:grid;place-items:center;perspective:700px}
+.cube{width:100px;height:100px;position:relative;transform-style:preserve-3d;animation:spin 9s linear infinite}
+.cube i{position:absolute;inset:0;border-radius:8px;border:2px solid #ffffff55;background:linear-gradient(135deg,#ff5c93,#8a4dff)}
+.cube i::before,.cube i::after{content:"";position:absolute;background:#ffd36e}
+.cube i::before{left:43%;width:14%;height:100%}
+.cube i::after{top:43%;height:14%;width:100%}
+.cube i:nth-child(1){transform:translateZ(50px)}
+.cube i:nth-child(2){transform:rotateY(180deg) translateZ(50px)}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(50px)}
+.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(50px)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(50px)}
+.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(50px)}
+@keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+.card{background:#ffffff14;border:1px solid #ffffff30;border-radius:22px;padding:22px 18px;margin-top:18px;backdrop-filter:blur(8px);box-shadow:0 20px 50px #0007;transition:transform .15s;line-height:1.65}
+.card h2{font-size:1.15rem;margin-bottom:8px;color:#ffd36e}
+.count{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.count div{background:#0005;border-radius:14px;padding:10px 0;width:74px}
+.count b{display:block;font-size:1.7rem;font-variant-numeric:tabular-nums}
+.count span{font-size:.75rem;opacity:.75}
+button,a.btn{display:inline-block;border:0;border-radius:40px;padding:13px 24px;margin:8px 5px 0;font:600 1rem system-ui,sans-serif;cursor:pointer;color:#fff;text-decoration:none}
+.yes{background:linear-gradient(90deg,#ff5c93,#ff9a5c);animation:pulse 1.6s infinite}
+.no{background:#ffffff22}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.hide{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main>
+  <h1>Salam <span class="name"></span> 💖</h1>
+  <div class="scene"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
+  <section class="card">
+    <h2 id="title">⏳ Baqi l 3id miladi (04/01)</h2>
+    <div class="count">
+      <div><b id="d">0</b><span>yam</span></div>
+      <div><b id="h">0</b><span>sa3a</span></div>
+      <div><b id="m">0</b><span>d9i9a</span></div>
+      <div><b id="s">0</b><span>tanya</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🔬 L-3ilm kay9oul...</h2>
+    <p>F wa7ed d-dirasa f jami3at Stanford (2010), ghir chofat tswira dyal l-insan li kat7ebbo nqssat l-i7sas b l-wja3, 7it kat7errek f d-dmagh manati9 l-mukafa2a.</p>
+    <p style="margin-top:8px">Ya3ni l-ibtisama dyalek dwa mujarrab 😄</p>
+  </section>
+
+  <section class="card">
+    <h2>🎁 Talab b kol adab</h2>
+    <p>Ila smaht, bghit f 3id miladi hdiya sghira: <b>tswira dyalek w nti kat7ki b d7ka</b>, m3aha kelma zwina mn 9elbek.</p>
+    <div id="choices">
+      <button class="yes" id="yes">Ah, b farah 🥰</button>
+      <button class="no" id="no">Machi daba</button>
+    </div>
+    <div id="ryes" class="hide">
+      <p style="margin-top:14px">Yaaay! 🎉 Nti a7ssan hdiya.</p>
+      <a class="btn yes" id="wa" target="_blank" rel="noopener">Sifti f WhatsApp 📸</a>
+    </div>
+    <p id="rno" class="hide" style="margin-top:14px">Makayn 7ta mochkil 🤍 Kelma zwina mnk kafya, o nti dima 3ziza 3liya.</p>
+  </section>
+</main>
+
+<script>
+const NAME = "Rayhana";   // smiya dyalha
+const PHONE = "";         // khawi = hiya li kat5tar l-contact (l-page public, ma t7etch ra9mek)
+
+const $ = id => document.getElementById(id);
+document.querySelectorAll(".name").forEach(e => e.textContent = NAME);
+$("wa").href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent("3id milad sa3id! 🎂 Hak l-hdiya dyalek 💖");
+
+function tick(){
+  const now = new Date(), y = now.getFullYear();
+  const today = now.getMonth() === 0 && now.getDate() === 4;
+  let t = new Date(y, 0, 4);
+  if (now > t) t = new Date(y + 1, 0, 4);
+  let s = today ? 0 : Math.max(0, Math.floor((t - now) / 1000));
+  if (today) $("title").textContent = "🎉 Lyoum 3id miladi!";
+  $("d").textContent = Math.floor(s / 86400);
+  $("h").textContent = Math.floor(s / 3600) % 24;
+  $("m").textContent = Math.floor(s / 60) % 60;
+  $("s").textContent = s % 60;
+}
+tick(); setInterval(tick, 1000);
+
+// 3D: qlub tayrin + confetti
+const c = $("c"), x = c.getContext("2d");
+let W, H, confetti = [];
+function size(){ W = c.width = innerWidth; H = c.height = innerHeight; }
+size(); addEventListener("resize", size);
+const icons = ["💖","✨","🎈","💜","⭐"];
+const make = () => ({x:(Math.random()-.5)*1600, y:(Math.random()-.5)*1600, z:Math.random()*900+100, i:icons[Math.random()*icons.length|0]});
+const stars = Array.from({length:70}, make);
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function draw(){
+  x.clearRect(0,0,W,H);
+  for (const p of stars){
+    p.z -= 2.2;
+    if (p.z < 60) Object.assign(p, make(), {z:1000});
+    const k = 320 / p.z;
+    x.globalAlpha = Math.min(1, (1000 - p.z) / 500) * .75;
+    x.font = Math.max(6, 11 * k) + "px serif";
+    x.fillText(p.i, W/2 + p.x*k, H/2 + p.y*k);
+  }
+  x.globalAlpha = 1;
+  confetti = confetti.filter(p => p.y < H + 20);
+  for (const p of confetti){
+    p.x += p.vx; p.y += p.vy; p.vy += .18; p.a += .2;
+    x.fillStyle = p.col;
+    x.fillRect(p.x, p.y, 9, 9 * Math.abs(Math.sin(p.a)) + 1);
+  }
+  if (!still) requestAnimationFrame(draw);
+}
+draw();
+
+$("yes").onclick = () => {
+  $("choices").classList.add("hide"); $("ryes").classList.remove("hide");
+  if (!still) for (let i = 0; i < 220; i++) confetti.push({x:W/2, y:H*.6, vx:(Math.random()-.5)*14, vy:-Math.random()*14-3, a:Math.random()*6, col:`hsl(${Math.random()*360} 90% 65%)`});
+};
+$("no").onclick = () => { $("choices").classList.add("hide"); $("rno").classList.remove("hide"); };
+
+// cards kaytmaylo m3a s-souris
+if (!still) document.querySelectorAll(".card").forEach(card => {
+  card.onpointermove = e => {
+    const r = card.getBoundingClientRect();
+    card.style.transform = `rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg)`;
+  };
+  card.onpointerleave = () => card.style.transform = "";
+});
+</script>
+</body>
+</html>

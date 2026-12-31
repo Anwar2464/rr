@@ -16,8 +16,8 @@ h1{font-size:2.1rem;line-height:1.2;background:linear-gradient(90deg,#ffd36e,#ff
 .cube{width:100px;height:100px;position:relative;transform-style:preserve-3d;animation:spin 9s linear infinite}
 .cube i{position:absolute;inset:0;border-radius:8px;border:2px solid #ffffff55;background:linear-gradient(135deg,#ff5c93,#8a4dff)}
 .cube i::before,.cube i::after{content:"";position:absolute;background:#ffd36e}
-.cube i::before{left:43%;width:14%;height:100%}
-.cube i::after{top:43%;height:14%;width:100%}
+.cube i::before{top:0;left:43%;width:14%;height:100%}
+.cube i::after{left:0;top:43%;height:14%;width:100%}
 .cube i:nth-child(1){transform:translateZ(50px)}
 .cube i:nth-child(2){transform:rotateY(180deg) translateZ(50px)}
 .cube i:nth-child(3){transform:rotateY(90deg) translateZ(50px)}
@@ -63,7 +63,7 @@ button,a.btn{display:inline-block;border:0;border-radius:40px;padding:13px 24px;
 
   <section class="card">
     <h2>🎁 Talab b kol adab</h2>
-    <p>Ila smaht, bghit f 3id miladi hdiya sghira: <b>tswira dyalek w nti kat7ki b d7ka</b>, m3aha kelma zwina mn 9elbek.</p>
+    <p>Ila smaht, bghit f 3id miladi hdiya sghira: <b>tswira dyalek w nti katd7ki</b>, m3aha kelma zwina mn 9elbek.</p>
     <div id="choices">
       <button class="yes" id="yes">Ah, b farah 🥰</button>
       <button class="no" id="no">Machi daba</button>
